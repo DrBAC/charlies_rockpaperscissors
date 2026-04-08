@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="space">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Theme picker (always visible) -->
+  <div id="theme-picker">
+    <button class="theme-dot" data-theme="space"     title="Deep Space"></button>
+    <button class="theme-dot" data-theme="ocean"     title="Ocean"></button>
+    <button class="theme-dot" data-theme="forest"    title="Forest"></button>
+    <button class="theme-dot" data-theme="neon"      title="Neon Arcade"></button>
+    <button class="theme-dot" data-theme="felt"      title="Classic Felt"></button>
+  </div>
+
+  <h1>Rock Paper Scissors</h1>
+
+  <!-- Mode selection -->
+  <section id="mode-screen">
+    <p>Choose a game mode:</p>
+    <button onclick="startGame('solo')">🤖 1 Player (vs Computer)</button>
+    <button onclick="startGame('versus')">👥 2 Players</button>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game-screen" class="hidden">
+
+    <div id="mode-label"></div>
+
+    <div id="scoreboard">
+      <div class="score-box">
+        <div class="score-name" id="p1-label">Player 1</div>
+        <div class="score-num" id="score-p1">0</div>
+      </div>
+      <div class="score-box">
+        <div class="score-name">Ties</div>
+        <div class="score-num" id="score-ties">0</div>
+      </div>
+      <div class="score-box">
+        <div class="score-name" id="p2-label">Player 2</div>
+        <div class="score-num" id="score-p2">0</div>
+      </div>
+    </div>
+
+    <!-- Player 1 picks -->
+    <div id="p1-section">
+      <p id="p1-prompt">Player 1 — choose:</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick('p1', 'rock')">🪨<br/>Rock</button>
+        <button class="choice-btn" onclick="pick('p1', 'paper')">📄<br/>Paper</button>
+        <button class="choice-btn" onclick="pick('p1', 'scissors')">✂️<br/>Scissors</button>
+      </div>
+    </div>
+
+    <!-- Pass-and-cover screen (versus only) -->
+    <div id="cover-screen" class="hidden">
+      <div id="cover-content">
+        <div id="cover-icon">🙈</div>
+        <p id="cover-title">Player 1 is locked in!</p>
+        <p id="cover-subtitle">Hand the device to Player 2, then tap below.</p>
+        <button onclick="revealP2Turn()">Player 2 — I'm ready</button>
+      </div>
+    </div>
+
+    <!-- Player 2 picks (versus mode only) -->
+    <div id="p2-section" class="hidden">
+      <p>Player 2 — choose:</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick('p2', 'rock')">🪨<br/>Rock</button>
+        <button class="choice-btn" onclick="pick('p2', 'paper')">📄<br/>Paper</button>
+        <button class="choice-btn" onclick="pick('p2', 'scissors')">✂️<br/>Scissors</button>
+      </div>
+    </div>
+
+    <!-- Pre-reveal suspense (versus only) -->
+    <div id="reveal-screen" class="hidden">
+      <div id="showdown-hidden">
+        <span class="mystery">❓</span>
+        <span class="vs">vs</span>
+        <span class="mystery">❓</span>
+      </div>
+      <p class="reveal-hint">Both players have chosen…</p>
+      <button id="reveal-btn" onclick="revealResult()">🎉 Reveal!</button>
+    </div>
+
+    <!-- Result -->
+    <div id="result-section" class="hidden">
+      <div id="showdown">
+        <span id="show-p1"></span>
+        <span class="vs">vs</span>
+        <span id="show-p2"></span>
+      </div>
+      <div id="result-text"></div>
+      <button onclick="nextRound()">▶ Next Round</button>
+    </div>
+
+    <div id="controls">
+      <button class="secondary" onclick="resetScores()">Reset Scores</button>
+      <button class="secondary" onclick="backToMenu()">Change Mode</button>
+    </div>
+
+  </section>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

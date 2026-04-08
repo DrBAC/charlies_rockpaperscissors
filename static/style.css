@@ -1,0 +1,335 @@
+/* ─── CSS variables per theme ──────────────────────────────────────────────── */
+
+:root,
+[data-theme="space"] {
+  --bg:        #1a1a2e;
+  --bg2:       #16213e;
+  --bg3:       #2a2a60;
+  --accent:    #e2b96f;
+  --accent2:   #f0cc88;
+  --text:      #eeeeee;
+  --muted:     #aaaaaa;
+  --card-text: #1a1a2e;
+}
+
+[data-theme="ocean"] {
+  --bg:        #071e3d;
+  --bg2:       #0d2b50;
+  --bg3:       #1a4060;
+  --accent:    #4ecdc4;
+  --accent2:   #80e8e2;
+  --text:      #e0f7fa;
+  --muted:     #7aaabb;
+  --card-text: #071e3d;
+}
+
+[data-theme="forest"] {
+  --bg:        #0d1f0f;
+  --bg2:       #122a14;
+  --bg3:       #1e4022;
+  --accent:    #7dba5f;
+  --accent2:   #a0d880;
+  --text:      #dff0d8;
+  --muted:     #7aaa70;
+  --card-text: #0d1f0f;
+}
+
+[data-theme="neon"] {
+  --bg:        #0a0a0a;
+  --bg2:       #111122;
+  --bg3:       #1a0030;
+  --accent:    #ff2dff;
+  --accent2:   #00f0ff;
+  --text:      #f0f0ff;
+  --muted:     #888899;
+  --card-text: #0a0a0a;
+}
+
+[data-theme="felt"] {
+  --bg:        #1a4a2a;
+  --bg2:       #15391f;
+  --bg3:       #0e2815;
+  --accent:    #f5c842;
+  --accent2:   #ffd966;
+  --text:      #f0ead8;
+  --muted:     #9ab89a;
+  --card-text: #1a4a2a;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1 {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ─── Theme picker ──────────────────────────────────────────────────────────── */
+
+#theme-picker {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.theme-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.theme-dot:hover         { transform: scale(1.25); }
+.theme-dot.active        { border-color: white; transform: scale(1.2); }
+
+.theme-dot[data-theme="space"]  { background: #e2b96f; }
+.theme-dot[data-theme="ocean"]  { background: #4ecdc4; }
+.theme-dot[data-theme="forest"] { background: #7dba5f; }
+.theme-dot[data-theme="neon"]   { background: #ff2dff; }
+.theme-dot[data-theme="felt"]   { background: #f5c842; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--card-text);
+  transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+  background: var(--accent2);
+  transform: scale(1.04);
+}
+
+button.secondary {
+  background: var(--bg2);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.2rem;
+}
+
+button.secondary:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+/* ─── Mode label ────────────────────────────────────────────────────────────── */
+
+#mode-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── Scoreboard ────────────────────────────────────────────────────────────── */
+
+#scoreboard {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.score-box {
+  background: var(--bg2);
+  border-radius: 12px;
+  padding: 0.8rem 1.4rem;
+  text-align: center;
+  flex: 1;
+  max-width: 140px;
+  transition: background 0.4s;
+}
+
+.score-name {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.score-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ─── Choice buttons ────────────────────────────────────────────────────────── */
+
+.choices {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.choice-btn {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  padding: 1rem 1.4rem;
+  border-radius: 14px;
+  background: var(--bg2);
+  color: var(--text);
+  min-width: 100px;
+  text-align: center;
+  transition: background 0.4s, transform 0.1s;
+}
+
+.choice-btn:hover {
+  background: var(--bg3);
+  color: var(--text);
+  transform: scale(1.08);
+}
+
+.choice-btn.selected {
+  background: var(--accent);
+  color: var(--card-text);
+}
+
+/* ─── Pass-and-cover screen ─────────────────────────────────────────────────── */
+
+#cover-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  background: var(--bg3);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  text-align: center;
+}
+
+#cover-icon {
+  font-size: 3.5rem;
+}
+
+#cover-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#cover-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ─── Reveal suspense screen ────────────────────────────────────────────────── */
+
+#reveal-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+#showdown-hidden {
+  font-size: 3rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.mystery {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1);    opacity: 0.7; }
+  to   { transform: scale(1.15); opacity: 1;   }
+}
+
+.reveal-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#reveal-btn {
+  font-size: 1.1rem;
+  padding: 0.9rem 2rem;
+}
+
+/* ─── Result ────────────────────────────────────────────────────────────────── */
+
+#result-section {
+  text-align: center;
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#showdown {
+  font-size: 3rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.vs {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+#result-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-height: 2rem;
+}
+
+/* ─── Controls ──────────────────────────────────────────────────────────────── */
+
+#controls {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
